@@ -1,0 +1,68 @@
+﻿{
+    "content":  [
+                    {
+                        "id":  7,
+                        "ownerId":  5,
+                        "name":  "Coline",
+                        "typeId":  1,
+                        "typeName":  "dÃ©cor",
+                        "quantity":  0,
+                        "description":  "DÃ©cor standard",
+                        "imageUrl":  null,
+                        "storageLocation":  null,
+                        "available":  true
+                    },
+                    {
+                        "id":  8,
+                        "ownerId":  5,
+                        "name":  "Table de jeu - test",
+                        "typeId":  3,
+                        "typeName":  "table",
+                        "quantity":  0,
+                        "description":  "table classique",
+                        "imageUrl":  "/uploads/material_8_259473.jif",
+                        "storageLocation":  null,
+                        "available":  true
+                    },
+                    {
+                        "id":  6,
+                        "ownerId":  5,
+                        "name":  "Tertre 1",
+                        "typeId":  1,
+                        "typeName":  "dÃ©cor",
+                        "quantity":  0,
+                        "description":  "DÃ©cors de type cimetiÃ¨re",
+                        "imageUrl":  null,
+                        "storageLocation":  null,
+                        "available":  true
+                    },
+                    {
+                        "id":  9,
+                        "ownerId":  7,
+                        "name":  "Test - DÃ©cor de forÃªt",
+                        "typeId":  1,
+                        "typeName":  "dÃ©cor",
+                        "quantity":  1,
+                        "description":  "Un dÃ©cor de type forÃªt crÃ©Ã© par USER",
+                        "imageUrl":  null,
+                        "storageLocation":  "Salle de stockage",
+                        "available":  true
+                    },
+                    {
+                        "id":  10,
+                        "ownerId":  7,
+                        "name":  "Test - DÃ©cor de forÃªt",
+                        "typeId":  1,
+                        "typeName":  "dÃ©cor",
+                        "quantity":  1,
+                        "description":  "Un dÃ©cor de type forÃªt crÃ©Ã© par USER",
+                        "imageUrl":  null,
+                        "storageLocation":  "Salle de stockage",
+                        "available":  true
+                    }
+                ],
+    "page":  0,
+    "size":  20,
+    "totalElements":  5,
+    "totalPages":  1
+}

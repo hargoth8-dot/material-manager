@@ -1,0 +1,66 @@
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: mm_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: material_manager
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    ports:
+      - "3308:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+
+  api-catalog:
+    build: ../api-catalog
+    container_name: mm_api_catalog
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_URL: jdbc:mysql://db:3306/material_manager
+      DB_USER: app
+      DB_PASSWORD: app
+      JWT_SECRET: dev-secret-please-change-32-chars-min!!
+      FRONT_ORIGIN: http://localhost:5173
+    depends_on:
+      - db
+    ports:
+      - "8090:8080"   # <- désormais API catalog = 8080
+    volumes:
+      - ./uploads:/app/uploads
+
+  api-messaging:
+    build: ../api-messaging
+    container_name: mm_api_messaging
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_URL: jdbc:mysql://db:3306/material_manager
+      DB_USER: app
+      DB_PASSWORD: app
+    depends_on:
+      - db
+    ports:
+      - "8081:8080"   # <- API messaging = 8081
+
+  frontend:
+    image: node:20
+    container_name: mm_frontend
+    working_dir: /app
+    volumes:
+      - ../frontend:/app
+    command: sh -c "npm install && npm run dev -- --host"
+    ports:
+      - "5173:5173"
+
+  adminer:
+    image: adminer
+    container_name: mm_adminer
+    depends_on:
+      - db
+    ports:
+      - "8085:8080"   # <- Adminer sur 8085, plus de conflit avec API
+
+volumes:
+  db_data:

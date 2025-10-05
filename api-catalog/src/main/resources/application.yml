@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: api-catalog
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/material_manager}
+    username: ${DB_USER:app}
+    password: ${DB_PASSWORD:app}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    table: flyway_catalog_history
+
+server:
+  port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  security:
+    cors:
+      allowed-origin: ${FRONT_ORIGIN:http://localhost:5173}
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-please-change-32-chars-min!!}
+    access-exp-min: ${JWT_ACCESS_EXP_MIN:15}
+    refresh-exp-min: ${JWT_REFRESH_EXP_MIN:43200} # 30 jours
